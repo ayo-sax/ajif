@@ -93,34 +93,9 @@ input[readonly]{background:transparent;font-weight:600}
 </div>
 </section>
 
-<section>
-<h2>2. Loan details</h2>
-<div class="grid">
-<fieldset class="full"><legend>Type of loan</legend><div class="choices">
-<label class="choice"><input type="radio" name="lt" value="Foodstuff" required><span>Foodstuff</span></label>
-<label class="choice"><input type="radio" name="lt" value="Cash"><span>Cash</span></label></div></fieldset>
-<div><label for="req">Amount requested (₦)</label><input type="number" id="req" min="0" step="100" required inputmode="numeric"><p class="note">Interest is {{ interest_rate }}% of the amount you request. Your total is worked out for you below.</p></div>
-<div><label for="reqd">Date required</label><input type="date" id="reqd" required></div>
-<div class="full"><label for="food">Foodstuff required <span class="opt">(if applicable)</span></label><textarea id="food" placeholder="e.g. 1 bag of rice, 2 gallons of oil"></textarea></div>
-<div><label for="agr">Agreed loan amount (₦)</label><input type="number" id="agr" min="0" step="100" inputmode="numeric"></div>
-<div><label for="appr">Amount approved (₦)</label><input type="number" id="appr" min="0" step="100" inputmode="numeric"></div>
-<div><label for="dur">Repayment duration / period</label><input type="text" id="dur" placeholder="e.g. 3 months"></div>
-<fieldset><legend>Repayment frequency</legend><div class="choices">
-<label class="choice"><input type="radio" name="freq" value="Daily"><span>Daily</span></label>
-<label class="choice"><input type="radio" name="freq" value="Weekly"><span>Weekly</span></label>
-<label class="choice"><input type="radio" name="freq" value="Monthly"><span>Monthly</span></label></div></fieldset>
-<div><label for="sd">Start date</label><input type="date" id="sd"></div>
-<div><label for="fd">Final due date</label><input type="date" id="fd"></div>
-<div><label for="chg">Interest ({{ interest_rate }}%)</label><input type="text" id="chg" readonly placeholder="Worked out for you"></div>
-<div><label for="tot">Total amount payable (₦)</label><input type="text" id="tot" readonly placeholder="Loan + interest"></div>
-<div class="full"><label for="inst">Agreed instalment (₦) <span class="opt">(what you can pay each time)</span></label><input type="number" id="inst" min="0" step="50" inputmode="numeric"></div>
-<div><label for="ppd">Preferred payment date</label><input type="text" id="ppd" placeholder="e.g. every Friday"></div>
-<div class="full"><label for="pay">Payment method / account details</label><textarea id="pay"></textarea></div>
-</div>
-</section>
 
 <section>
-<h2>3. Guarantor's information</h2>
+<h2>2. Guarantor's information</h2>
 <div class="grid">
 <div class="full"><label for="gn">Guarantor's full name</label><input type="text" id="gn" required></div>
 <div><label for="gp">Phone number</label><input type="tel" id="gp" required inputmode="tel" pattern="[0-9+ ]{10,15}"></div>
@@ -140,7 +115,7 @@ input[readonly]{background:transparent;font-weight:600}
 </section>
 
 <section>
-<h2>4. Applicant's declaration and agreement</h2>
+<h2>3. Applicant's declaration and agreement</h2>
 <p class="decl">I confirm that the information supplied in this application is true, complete and correct to the best of my knowledge. I understand that approval of this application is subject to AJIF ENTERPRISES’ review and confirmation. If my loan is approved, I agree to receive the approved foodstuff or cash amount and to repay the total amount payable according to the repayment schedule stated on this form. I understand that any service charge, interest, late-payment charge or other fee must be clearly disclosed and agreed before I accept the loan. I agree to inform AJIF ENTERPRISES promptly if my contact details or circumstances change.</p>
 <label class="choice" style="display:block"><input type="checkbox" required id="agree"><span style="display:block">I have read and agree to this declaration</span></label>
 <div class="grid" style="margin-top:14px">
@@ -154,7 +129,7 @@ input[readonly]{background:transparent;font-weight:600}
 </section>
 
 <section>
-<h2>5. Guarantor's undertaking</h2>
+<h2>4. Guarantor's undertaking</h2>
 <p class="decl">I, the undersigned guarantor, confirm that I know the applicant and have agreed to act as guarantor for this application. I confirm that the contact and personal information I have provided is accurate. I understand that the exact extent of any responsibility I may have must be explained to me in writing and agreed before I sign any separate guarantee obligation.</p>
 <label class="choice" style="display:block"><input type="checkbox" required id="gagree"><span style="display:block">I have read and agree to this undertaking</span></label>
 <div class="grid" style="margin-top:14px">
@@ -164,7 +139,7 @@ input[readonly]{background:transparent;font-weight:600}
 </section>
 
 <section>
-<h2>6. Consent to use of personal information</h2>
+<h2>5. Consent to use of personal information</h2>
 <p class="decl">I consent to AJIF ENTERPRISES collecting and using the information on this form for the purpose of assessing, administering and following up on this loan application, and for lawful record-keeping. My NIN/BVN and other personal details should be handled securely, accessed only when necessary, and not disclosed except with my consent or where required by law.</p>
 <div class="grid">
 <div class="full"><p class="cap">Applicant's consent signature / thumbprint</p><label class="photo sig"><input type="file" accept="image/*" required data-field="consent_signature"><span>Tap to upload a clear photo of the signature or thumbprint signed on paper</span></label></div>
@@ -187,21 +162,9 @@ input[readonly]{background:transparent;font-weight:600}
 <script>
 (function(){
 var f=document.getElementById('f'),msg=document.getElementById('msg');
-var RATE={{ interest_rate }};
 var files={};
 function csrf(){var m=document.cookie.match(/csrftoken=([^;]+)/);return m?m[1]:''}
-function money(n){return n.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
 
-// interest + total, worked out as soon as an amount is typed
-var req=document.getElementById('req'),chg=document.getElementById('chg'),tot=document.getElementById('tot');
-function calc(){
-  var a=parseFloat(req.value);
-  if(!(a>0)){chg.value='';tot.value='';return}
-  var i=a*RATE/100;
-  chg.value='₦'+money(i)+' ('+RATE+'%)';
-  tot.value='₦'+money(a+i);
-}
-req.addEventListener('input',calc);
 
 // shrink phone photos before upload
 function shrink(file,cb){
@@ -234,7 +197,6 @@ f.addEventListener('reset',function(){
   files={};
   f.querySelectorAll('.photo span').forEach(function(s){s.textContent=s.dataset.def});
   msg.textContent='';
-  setTimeout(calc,0);
 });
 
 function labelOf(el){
