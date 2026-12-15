@@ -95,3 +95,4 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "ajif@localhost"
 OWNER_EMAIL = ENV.get("OWNER_EMAIL") or EMAIL_HOST_USER or "ajif@localhost"
+STATIC_ROOT = BASE_DIR / "staticfiles"
